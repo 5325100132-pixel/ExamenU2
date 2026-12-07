@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ExamenU2.ViewModels"
+             x:Class="ExamenU2.MainPage"
+             Title="Control de Meta de Ahorro">
+
+    <ContentPage.BindingContext>
+        <vm:MetaAhorroViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="Planificador de Meta de Ahorro"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Meta de ahorro:" FontAttributes="Bold" />
+                <Entry Placeholder="Ej. 5000.00"
+                       Keyboard="Numeric"
+                       Text="{Binding MetaAhorroInput, Mode=TwoWay}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Ahorro actual:" FontAttributes="Bold" />
+                <Entry Placeholder="Ej. 1250.50"
+                       Keyboard="Numeric"
+                       Text="{Binding AhorroActualInput, Mode=TwoWay}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Nueva aportación:" FontAttributes="Bold" />
+                <Entry Placeholder="Ej. 300.00"
+                       Keyboard="Numeric"
+                       Text="{Binding NuevaAportacionInput, Mode=TwoWay}" />
+            </VerticalStackLayout>
+
+            <Button Text="Calcular"
+                    Command="{Binding CalcularCommand}"
+                    Margin="0,8,0,0" />
+
+            <Border Stroke="#D32F2F"
+                    BackgroundColor="#FFEBEE"
+                    Padding="12"
+                    StrokeShape="RoundRectangle 8"
+                    IsVisible="{Binding TieneError}">
+                <Label Text="{Binding MensajeValidacion}"
+                       TextColor="#B71C1C"
+                       FontAttributes="Bold" />
+            </Border>
+
+            <Border Stroke="#CCCCCC"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 8"
+                    IsVisible="{Binding TieneResultados}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Resultados del ahorro"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="Ahorro acumulado:" FontAttributes="Bold" />
+                        <Label Text="{Binding AhorroAcumuladoTexto}" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="Porcentaje de avance:" FontAttributes="Bold" />
+                        <Label Text="{Binding PorcentajeAvanceTexto}" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="Categoría:" FontAttributes="Bold" />
+                        <Label Text="{Binding CategoriaTexto}" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
